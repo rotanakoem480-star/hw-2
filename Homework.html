@@ -1,0 +1,304 @@
+[11/29/2026 9:43 AM] Koem Rotana (0012135): <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Register Form</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+        .container {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 450px;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+        }
+
+        h2 {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+            color: #333;
+
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+        }
+
+        input, select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-bottom: 17px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 15px;
+
+        }
+
+        input:focus, select:focus {
+
+            border-color: #3498db;
+
+        }
+
+        .subjects {
+
+            margin-bottom: 18px;
+
+        }
+
+        .subjects label {
+
+            display: inline-block;
+
+            font-weight: normal;
+
+            margin-right: 12px;
+
+        }
+
+        .subjects input {
+
+            width: auto;
+
+            margin-right: 5px;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 13px;
+
+            background: #3498db;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 7px;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+        }
+
+        button:hover {
+
+            background: #217dbb;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Register Form</h2>
+
+    <form id="registerForm">
+
+        <label>First Name</label>
+
+        <input type="text" id="firstName"
+
+        minlength="4" maxlength="10" required>
+
+        <label>Last Name</label>
+
+        <input type="text" id="lastName"
+
+        minlength="4" maxlength="10" required>
+
+        <label>Nick Name</label>
+
+        <input type="text" id="nickName" required>
+
+        <label>Gender</label>
+
+        <select id="gender" required>
+
+            <option value="">-- Select Gender --</option>
+
+            <option value="Male">Male</option>
+
+            <option value="Female">Female</option>
+
+        </select>
+
+        <label>Email</label>
+
+        <input type="email" id="email" required>
+
+        <label>Subjects</label>
+
+        <div class="subjects">
+
+            <label>
+
+                <input type="checkbox" name="subject" value="HTML">
+
+                HTML
+
+            </label>
+
+            <label>
+
+                <input type="checkbox" name="subject" value="CSS">
+
+                CSS
+
+            </label>
+
+            <label>
+
+                <input type="checkbox" name="subject" value="JavaScript">
+
+                JavaScript
+
+            </label>
+
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("registerForm");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const firstName = document.getElementById("firstName").value;
+
+        const lastName = document.getElementById("lastName").value;
+
+        const gender = document.getElementById("gender").value;
+
+        const email = document.getElementById("email").value;
+
+        const subjects = document.querySelectorAll(
+
+            'input[name="subject"]:checked'
+
+        );
+
+        if (firstName.length < 4 || firstName.length > 10) {
+
+            alert("First Name must be 4-10 characters!");
+
+            return;
+[11/29/2026 9:43 AM] Koem Rotana (0012135): }
+
+        if (lastName.length < 4 || lastName.length > 10) {
+
+            alert("Last Name must be 4-10 characters!");
+
+            return;
+
+        }
+
+        if (gender === "") {
+
+            alert("Please select Gender!");
+
+            return;
+
+        }
+
+        if (!email.includes("@")) {
+
+            alert("Please enter a valid Email!");
+
+            return;
+
+        }
+
+        if (subjects.length === 0) {
+
+            alert("Please select at least one Subject!");
+
+            return;
+
+        }
+
+        alert("Registration Successful!");
+
+        form.reset();
+
+    });
+
+</script>
+
+</body>
+
+</html>
